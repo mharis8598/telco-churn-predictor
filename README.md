@@ -1,40 +1,30 @@
-# Telco Customer Churn Predictor
-
-An end-to-end machine learning project that predicts customer churn for a 
-telecommunications company, from exploratory data analysis through model 
-deployment as an interactive Streamlit app.
-
-## Project Overview
-Customer churn — when customers stop using a service — is one of the most 
-important metrics for telecom companies. Predicting which customers are likely 
-to churn allows businesses to take proactive retention measures.
-
-This project covers the full ML pipeline:
-1. Exploratory Data Analysis
-2. Data cleaning & feature engineering
-3. Model training & comparison (Logistic Regression, Random Forest, XGBoost)
-4. Hyperparameter tuning
-5. Model evaluation & interpretation
-6. Deployment as a Streamlit web app
-
-## Dataset
-- **Source:** [IBM Telco Customer Churn (Kaggle)](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
-- **Records:** ~7,043 customers
-- **Features:** 21 (demographics, account info, services)
-- **Target:** Churn (Yes/No)
-
-## Tools
-Python, pandas, scikit-learn, XGBoost, imbalanced-learn (SMOTE), matplotlib, 
-seaborn, Streamlit
-
-## How to Run
-1. Clone: `git clone https://github.com/mharis8598/telco-churn-predictor.git`
-2. Install: `pip install -r requirements.txt`
-3. Run notebook: `jupyter notebook notebooks/01_eda.ipynb`
-4. Run app: `streamlit run src/app.py`
-
 ## Key Findings
-*(To be updated)*
+
+### EDA Insights
+- Month-to-month contracts have a 42.7% churn rate vs just 2.8% for two-year contracts
+- Fiber optic users churn at 41.9% — more than double DSL users (19%)
+- Electronic check payers churn at 45.3%, far above other payment methods
+- Customers without tech support or online security churn above 40%
+- New customers (tenure < 5 months) are the most likely to leave
+
+### Model Performance
+
+| Model | ROC AUC | Accuracy | Churn Recall | Churn Precision |
+|-------|---------|----------|--------------|-----------------|
+| Logistic Regression | 0.821 | 0.74 | 0.71 | 0.51 |
+| Random Forest | 0.816 | 0.76 | 0.63 | 0.54 |
+| XGBoost (Baseline) | 0.805 | 0.76 | 0.65 | 0.54 |
+| XGBoost (Tuned) | 0.811 | 0.77 | 0.64 | 0.55 |
+
+### Top Churn Drivers (Feature Importance)
+1. Two-year contract (strongest retention factor)
+2. Fiber optic internet service
+3. Electronic check payment method
+4. One-year contract
+5. Tenure (longer = less likely to churn)
 
 ## Screenshots
-*(To be added)*
+
+![Churn Predictor App](outputs/app_screenshot.png)
+![ROC Comparison](outputs/roc_comparison.png)
+![Feature Importance](outputs/feature_importance.png)
